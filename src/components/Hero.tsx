@@ -30,7 +30,7 @@ const Hero = () => {
             transition={{ duration: 1.2, delay: 0.5 }}
           >
             <span className="text-white">Build</span>{' '}
-            <span ref={el} className="bg-gradient-to-r from-yellow-400 via-yellow-500 to-yellow-600 bg-clip-text text-transparent"></span>
+            <span  className="bg-gradient-to-r from-yellow-400 via-yellow-500 to-yellow-600 bg-clip-text text-transparent">e</span>
           </motion.h1>
 
           <motion.p 

@@ -1,0 +1,3 @@
+## 2024-05-24 - Explicit String Casting for Boolean ARIA Attributes
+**Learning:** Some React versions or configurations may not render boolean ARIA attributes if their value is `false`. This can lead to accessibility issues and flaky tests. Explicitly casting the boolean to a string (e.g., `aria-expanded={String(isMenuOpen)}`) or using a ternary operator (e.g., `aria-expanded={isMenuOpen ? "true" : "false"}`) ensures the attribute is always present in the DOM, providing a more robust and testable implementation.
+**Action:** When implementing boolean ARIA attributes, always use explicit string casting or a ternary operator to ensure they are rendered correctly.

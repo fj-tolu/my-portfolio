@@ -50,6 +50,7 @@ const Header = () => {
             onClick={() => setIsMenuOpen(!isMenuOpen)}
             className="md:hidden text-white p-2"
             aria-label="Toggle menu"
+            aria-expanded={isMenuOpen ? "true" : "false"}
           >
             {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>

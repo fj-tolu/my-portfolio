@@ -199,7 +199,7 @@ const Contact = () => {
                     id="budget"
                     className="w-full px-4 py-3 bg-gray-900 border border-gray-700 rounded-lg text-white focus:border-yellow-400 focus:outline-none transition-colors"
                   >
-                    <option value="">Select budget range</option>
+                    <option value="" disabled>Select budget range</option>
                     <option value="under-5k">Under $5,000</option>
                     <option value="5k-10k">$5,000 - $10,000</option>
                     <option value="10k-25k">$10,000 - $25,000</option>
@@ -216,7 +216,7 @@ const Contact = () => {
                     id="timeline"
                     className="w-full px-4 py-3 bg-gray-900 border border-gray-700 rounded-lg text-white focus:border-yellow-400 focus:outline-none transition-colors"
                   >
-                    <option value="">Select timeline</option>
+                    <option value="" disabled>Select timeline</option>
                     <option value="asap">ASAP</option>
                     <option value="1-month">Within 1 month</option>
                     <option value="2-3-months">2-3 months</option>

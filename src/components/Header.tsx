@@ -39,7 +39,7 @@ const Header = () => {
                 whileHover={{ scale: 1.1, color: '#fbbf24' }}
                 whileTap={{ scale: 0.95 }}
                 onClick={() => scrollToSection(item)}
-                className="text-gray-300 hover:text-yellow-400 transition-colors capitalize font-medium"
+                className="text-gray-300 hover:text-yellow-400 transition-colors capitalize font-medium rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900"
               >
                 {item}
               </motion.button>
@@ -66,7 +66,7 @@ const Header = () => {
               <button
                 key={item}
                 onClick={() => scrollToSection(item)}
-                className="block w-full text-left py-2 text-gray-300 hover:text-yellow-400 transition-colors capitalize"
+                className="block w-full text-left py-2 text-gray-300 hover:text-yellow-400 transition-colors capitalize rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-800"
               >
                 {item}
               </button>

@@ -1,10 +1,35 @@
-import React from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import Typed from 'typed.js';
 
 const Header = () => {
-  const [isMenuOpen, setIsMenuOpen] = React.useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState('home');
+  const observer = useRef(null);
+
+  useEffect(() => {
+    observer.current = new IntersectionObserver(
+      (entries) => {
+        const visibleSection = entries.find((entry) => entry.isIntersecting)?.target.id;
+        if (visibleSection) {
+          setActiveSection(visibleSection);
+        }
+      },
+      { threshold: 0.2 }
+    );
+
+    const sections = document.querySelectorAll('section[id]');
+    sections.forEach((section) => {
+      observer.current.observe(section);
+    });
+
+    return () => {
+      sections.forEach((section) => {
+        observer.current.unobserve(section);
+      });
+    };
+  }, []);
 
   const scrollToSection = (sectionId) => {
     const element = document.getElementById(sectionId);
@@ -40,7 +65,8 @@ const Header = () => {
                 whileHover={{ scale: 1.1, color: '#fbbf24' }}
                 whileTap={{ scale: 0.95 }}
                 onClick={() => scrollToSection(item)}
-                className="text-gray-300 hover:text-yellow-400 transition-colors capitalize font-medium"
+                className={`transition-colors capitalize font-medium ${activeSection === item ? 'text-yellow-400' : 'text-gray-300 hover:text-yellow-400'}`}
+                aria-current={activeSection === item ? 'page' : undefined}
               >
                 {item}
               </motion.button>
@@ -67,7 +93,8 @@ const Header = () => {
               <button
                 key={item}
                 onClick={() => scrollToSection(item)}
-                className="block w-full text-left py-2 text-gray-300 hover:text-yellow-400 transition-colors capitalize"
+                className={`block w-full text-left py-2 transition-colors capitalize ${activeSection === item ? 'text-yellow-400' : 'text-gray-300 hover:text-yellow-400'}`}
+                aria-current={activeSection === item ? 'page' : undefined}
               >
                 {item}
               </button>

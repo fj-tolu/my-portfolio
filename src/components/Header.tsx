@@ -2,8 +2,39 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 
-const Header = () => {
-  const [isMenuOpen, setIsMenuOpen] = React.useState(false);
+const Header: React.FC = () => {
+  const [isMenuOpen, setIsMenuOpen] = React.useState<boolean>(false);
+  const [activeSection, setActiveSection] = React.useState<string>('home');
+
+  React.useEffect(() => {
+    const sections = ['home', 'design', 'projects', 'about', 'contact'];
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        });
+      },
+      { rootMargin: '-50% 0px -50% 0px' }
+    );
+
+    sections.forEach((id) => {
+      const element = document.getElementById(id);
+      if (element) {
+        observer.observe(element);
+      }
+    });
+
+    return () => {
+      sections.forEach((id) => {
+        const element = document.getElementById(id);
+        if (element) {
+          observer.unobserve(element);
+        }
+      });
+    };
+  }, []);
 
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
@@ -21,12 +52,12 @@ const Header = () => {
       className="fixed top-0 left-0 right-0 z-50 bg-gray-900/95 backdrop-blur-sm border-b border-gray-800"
     >
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
+        <div className="flex items-center justify-between h-20">
           <motion.div 
             whileHover={{ scale: 1.05 }}
             className="flex items-center space-x-2"
           >
-            <div className="w-8 h-8 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-lg flex items-center justify-center">
+            <div className="w-8 h-8 bg-gradient-to-r from-gray-200 via-gray-50 to-gray-200 rounded-lg flex items-center justify-center">
               <span className="text-gray-900 font-bold text-sm">Be</span>
             </div>
             <span className="text-white font-bold text-xl">Build e</span>
@@ -39,7 +70,12 @@ const Header = () => {
                 whileHover={{ scale: 1.1, color: '#fbbf24' }}
                 whileTap={{ scale: 0.95 }}
                 onClick={() => scrollToSection(item)}
-                className="text-gray-300 hover:text-yellow-400 transition-colors capitalize font-medium"
+                className={`transition-colors capitalize font-medium ${
+                  activeSection === item
+                    ? 'text-yellow-400'
+                    : 'text-gray-300 hover:text-yellow-400'
+                }`}
+                aria-current={activeSection === item ? 'page' : undefined}
               >
                 {item}
               </motion.button>
@@ -66,7 +102,12 @@ const Header = () => {
               <button
                 key={item}
                 onClick={() => scrollToSection(item)}
-                className="block w-full text-left py-2 text-gray-300 hover:text-yellow-400 transition-colors capitalize"
+                className={`block w-full text-left py-2 transition-colors capitalize ${
+                  activeSection === item
+                    ? 'text-yellow-400'
+                    : 'text-gray-300 hover:text-yellow-400'
+                }`}
+                aria-current={activeSection === item ? 'page' : undefined}
               >
                 {item}
               </button>

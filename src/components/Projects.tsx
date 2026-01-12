@@ -99,6 +99,8 @@ const Projects = () => {
                 <div className="absolute top-4 right-4 flex space-x-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                   <motion.a
                     href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     whileHover={{ scale: 1.1 }}
                     whileTap={{ scale: 0.9 }}
                     className="bg-yellow-400 text-gray-900 p-2 rounded-full hover:bg-yellow-500 transition-colors"
@@ -108,6 +110,8 @@ const Projects = () => {
                   </motion.a>
                   <motion.a
                     href={project.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     whileHover={{ scale: 1.1 }}
                     whileTap={{ scale: 0.9 }}
                     className="bg-gray-800 text-white p-2 rounded-full hover:bg-gray-700 transition-colors"

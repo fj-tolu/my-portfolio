@@ -1,9 +1,41 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 
 const Header = () => {
-  const [isMenuOpen, setIsMenuOpen] = React.useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState('home');
+
+  const navLinks = ['home', 'design', 'projects', 'about', 'contact'];
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        });
+      },
+      { rootMargin: '-50% 0px -50% 0px' }
+    );
+
+    navLinks.forEach((id) => {
+      const element = document.getElementById(id);
+      if (element) {
+        observer.observe(element);
+      }
+    });
+
+    return () => {
+      navLinks.forEach((id) => {
+        const element = document.getElementById(id);
+        if (element) {
+          observer.unobserve(element);
+        }
+      });
+    };
+  }, []);
 
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
@@ -11,6 +43,25 @@ const Header = () => {
       element.scrollIntoView({ behavior: 'smooth' });
       setIsMenuOpen(false);
     }
+  };
+
+  const renderNavButton = (item: string, isMobile = false) => {
+    const isActive = activeSection === item;
+    const desktopClasses = "text-gray-300 hover:text-yellow-400 transition-colors capitalize font-medium";
+    const mobileClasses = "block w-full text-left py-2 text-gray-300 hover:text-yellow-400 transition-colors capitalize";
+
+    return (
+      <motion.button
+        key={item}
+        whileHover={{ scale: 1.1, color: '#fbbf24' }}
+        whileTap={{ scale: 0.95 }}
+        onClick={() => scrollToSection(item)}
+        className={`${isMobile ? mobileClasses : desktopClasses} ${isActive ? 'text-yellow-400' : ''}`}
+        aria-current={isActive ? 'page' : "false"}
+      >
+        {item}
+      </motion.button>
+    );
   };
 
   return (
@@ -33,17 +84,7 @@ const Header = () => {
           </motion.div>
 
           <div className="hidden md:flex items-center space-x-8">
-            {['home', 'design', 'projects', 'about', 'contact'].map((item) => (
-              <motion.button
-                key={item}
-                whileHover={{ scale: 1.1, color: '#fbbf24' }}
-                whileTap={{ scale: 0.95 }}
-                onClick={() => scrollToSection(item)}
-                className="text-gray-300 hover:text-yellow-400 transition-colors capitalize font-medium"
-              >
-                {item}
-              </motion.button>
-            ))}
+            {navLinks.map((item) => renderNavButton(item))}
           </div>
 
           <button
@@ -62,15 +103,7 @@ const Header = () => {
             exit={{ opacity: 0, y: -20 }}
             className="md:hidden bg-gray-800 rounded-lg mt-2 p-4"
           >
-            {['home', 'design', 'projects', 'about', 'contact'].map((item) => (
-              <button
-                key={item}
-                onClick={() => scrollToSection(item)}
-                className="block w-full text-left py-2 text-gray-300 hover:text-yellow-400 transition-colors capitalize"
-              >
-                {item}
-              </button>
-            ))}
+            {navLinks.map((item) => renderNavButton(item, true))}
           </motion.div>
         )}
       </nav>

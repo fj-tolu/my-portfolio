@@ -2,8 +2,74 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 
+const navItems = ['home', 'design', 'projects', 'about', 'contact'];
+
+const NavLink = ({
+  item,
+  isMobile,
+  isActive,
+  scrollToSection
+}: {
+  item: string,
+  isMobile?: boolean,
+  isActive: boolean,
+  scrollToSection: (sectionId: string) => void
+}) => {
+  const activeClass = 'text-yellow-400';
+  const baseClass = isMobile
+    ? 'block w-full text-left py-2 capitalize'
+    : 'capitalize font-medium';
+
+  return (
+    <motion.a
+      key={item}
+      href={`#${item}`}
+      onClick={(e) => {
+        e.preventDefault();
+        scrollToSection(item);
+      }}
+      whileHover={!isMobile ? { scale: 1.1, color: '#fbbf24' } : {}}
+      whileTap={!isMobile ? { scale: 0.95 } : {}}
+      className={`${baseClass} transition-colors ${isActive ? activeClass : 'text-gray-300 hover:text-yellow-400'}`}
+      aria-current={isActive ? 'page' : undefined}
+    >
+      {item}
+    </motion.a>
+  );
+};
+
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = React.useState(false);
+  const [activeSection, setActiveSection] = React.useState('home');
+
+  React.useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        });
+      },
+      { rootMargin: '-20% 0px -20% 0px', threshold: 0.2 }
+    );
+
+    navItems.forEach((item) => {
+      const element = document.getElementById(item);
+      if (element) {
+        observer.observe(element);
+      }
+    });
+
+    return () => {
+      navItems.forEach((item) => {
+        const element = document.getElementById(item);
+        if (element) {
+          observer.unobserve(element);
+        }
+      });
+    };
+  }, []);
 
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
@@ -33,16 +99,13 @@ const Header = () => {
           </motion.div>
 
           <div className="hidden md:flex items-center space-x-8">
-            {['home', 'design', 'projects', 'about', 'contact'].map((item) => (
-              <motion.button
+            {navItems.map((item) => (
+              <NavLink
                 key={item}
-                whileHover={{ scale: 1.1, color: '#fbbf24' }}
-                whileTap={{ scale: 0.95 }}
-                onClick={() => scrollToSection(item)}
-                className="text-gray-300 hover:text-yellow-400 transition-colors capitalize font-medium"
-              >
-                {item}
-              </motion.button>
+                item={item}
+                isActive={activeSection === item}
+                scrollToSection={scrollToSection}
+              />
             ))}
           </div>
 
@@ -62,14 +125,14 @@ const Header = () => {
             exit={{ opacity: 0, y: -20 }}
             className="md:hidden bg-gray-800 rounded-lg mt-2 p-4"
           >
-            {['home', 'design', 'projects', 'about', 'contact'].map((item) => (
-              <button
+            {navItems.map((item) => (
+              <NavLink
                 key={item}
-                onClick={() => scrollToSection(item)}
-                className="block w-full text-left py-2 text-gray-300 hover:text-yellow-400 transition-colors capitalize"
-              >
-                {item}
-              </button>
+                item={item}
+                isMobile
+                isActive={activeSection === item}
+                scrollToSection={scrollToSection}
+              />
             ))}
           </motion.div>
         )}

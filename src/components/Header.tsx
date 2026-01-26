@@ -1,9 +1,41 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 
+const navItems = ['home', 'design', 'projects', 'about', 'contact'];
+
 const Header = () => {
-  const [isMenuOpen, setIsMenuOpen] = React.useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState('home');
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        });
+      },
+      { rootMargin: '-20% 0px -20% 0px', threshold: 0.2 }
+    );
+
+    navItems.forEach((id) => {
+      const element = document.getElementById(id);
+      if (element) {
+        observer.observe(element);
+      }
+    });
+
+    return () => {
+      navItems.forEach((id) => {
+        const element = document.getElementById(id);
+        if (element) {
+          observer.unobserve(element);
+        }
+      });
+    };
+  }, []);
 
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
@@ -34,15 +66,24 @@ const Header = () => {
 
           <div className="hidden md:flex items-center space-x-8">
             {['home', 'design', 'projects', 'about', 'contact'].map((item) => (
-              <motion.button
+              <motion.a
                 key={item}
+                href={`#${item}`}
                 whileHover={{ scale: 1.1, color: '#fbbf24' }}
                 whileTap={{ scale: 0.95 }}
-                onClick={() => scrollToSection(item)}
-                className="text-gray-300 hover:text-yellow-400 transition-colors capitalize font-medium"
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToSection(item);
+                }}
+                className={`transition-colors capitalize font-medium ${
+                  activeSection === item
+                    ? 'text-yellow-400'
+                    : 'text-gray-300 hover:text-yellow-400'
+                }`}
+                aria-current={activeSection === item ? 'page' : undefined}
               >
                 {item}
-              </motion.button>
+              </motion.a>
             ))}
           </div>
 
@@ -63,13 +104,22 @@ const Header = () => {
             className="md:hidden bg-gray-800 rounded-lg mt-2 p-4"
           >
             {['home', 'design', 'projects', 'about', 'contact'].map((item) => (
-              <button
+              <a
                 key={item}
-                onClick={() => scrollToSection(item)}
-                className="block w-full text-left py-2 text-gray-300 hover:text-yellow-400 transition-colors capitalize"
+                href={`#${item}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToSection(item);
+                }}
+                className={`block w-full text-left py-2 transition-colors capitalize ${
+                  activeSection === item
+                    ? 'text-yellow-400'
+                    : 'text-gray-300 hover:text-yellow-400'
+                }`}
+                aria-current={activeSection === item ? 'page' : undefined}
               >
                 {item}
-              </button>
+              </a>
             ))}
           </motion.div>
         )}

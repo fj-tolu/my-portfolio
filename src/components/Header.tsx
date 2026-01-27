@@ -5,13 +5,6 @@ import { Menu, X } from 'lucide-react';
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = React.useState(false);
 
-  const scrollToSection = (sectionId: string) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-      setIsMenuOpen(false);
-    }
-  };
 
   return (
     <motion.header 
@@ -34,15 +27,15 @@ const Header = () => {
 
           <div className="hidden md:flex items-center space-x-8">
             {['home', 'design', 'projects', 'about', 'contact'].map((item) => (
-              <motion.button
+              <motion.a
                 key={item}
+                href={`#${item}`}
                 whileHover={{ scale: 1.1, color: '#fbbf24' }}
                 whileTap={{ scale: 0.95 }}
-                onClick={() => scrollToSection(item)}
                 className="text-gray-300 hover:text-yellow-400 transition-colors capitalize font-medium"
               >
                 {item}
-              </motion.button>
+              </motion.a>
             ))}
           </div>
 
@@ -63,13 +56,14 @@ const Header = () => {
             className="md:hidden bg-gray-800 rounded-lg mt-2 p-4"
           >
             {['home', 'design', 'projects', 'about', 'contact'].map((item) => (
-              <button
+              <a
                 key={item}
-                onClick={() => scrollToSection(item)}
+                href={`#${item}`}
+                onClick={() => setIsMenuOpen(false)}
                 className="block w-full text-left py-2 text-gray-300 hover:text-yellow-400 transition-colors capitalize"
               >
                 {item}
-              </button>
+              </a>
             ))}
           </motion.div>
         )}

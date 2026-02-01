@@ -1,0 +1,3 @@
+## 2025-05-15 - Scrollspy and Navigation Accessibility
+**Learning:** For single-page applications (SPA), users benefit greatly from visual feedback on their current scroll position in the navigation. Combining `IntersectionObserver` with semantic `<a>` tags and ARIA attributes (`aria-current="page"`) provides a robust and accessible way to implement this. Additionally, mobile menus must have proper `aria-expanded` and `aria-controls` attributes linked to the menu container's ID for screen reader users.
+**Action:** Always use `IntersectionObserver` for scrollspy features in SPAs, and ensure all navigation elements are semantic `<a>` tags even if they trigger smooth scrolling via JavaScript.

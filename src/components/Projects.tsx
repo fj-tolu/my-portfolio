@@ -102,7 +102,7 @@ const Projects = () => {
                     whileHover={{ scale: 1.1 }}
                     whileTap={{ scale: 0.9 }}
                     className="bg-yellow-400 text-gray-900 p-2 rounded-full hover:bg-yellow-500 transition-colors"
-                    aria-label="View live project"
+                    aria-label={`View live project: ${project.title}`}
                   >
                     <ExternalLink size={16} />
                   </motion.a>
@@ -111,7 +111,7 @@ const Projects = () => {
                     whileHover={{ scale: 1.1 }}
                     whileTap={{ scale: 0.9 }}
                     className="bg-gray-800 text-white p-2 rounded-full hover:bg-gray-700 transition-colors"
-                    aria-label="View source code"
+                    aria-label={`View source code: ${project.title}`}
                   >
                     <Github size={16} />
                   </motion.a>

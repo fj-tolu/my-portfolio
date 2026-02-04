@@ -58,36 +58,48 @@ const Hero = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 1.2 }}
           >
-            <motion.button
+            <motion.a
+              href="#projects"
               whileHover={{ scale: 1.05, boxShadow: "0 10px 30px rgba(251, 191, 36, 0.3)" }}
               whileTap={{ scale: 0.95 }}
-              onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}
-              className="bg-gradient-to-r from-yellow-400 to-yellow-500 text-gray-900 px-8 py-4 rounded-lg font-semibold text-lg hover:from-yellow-500 hover:to-yellow-600 transition-all"
+              onClick={(e) => {
+                e.preventDefault();
+                document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
+              }}
+              className="bg-gradient-to-r from-yellow-400 to-yellow-500 text-gray-900 px-8 py-4 rounded-lg font-semibold text-lg hover:from-yellow-500 hover:to-yellow-600 transition-all text-center"
             >
               View My Work
-            </motion.button>
+            </motion.a>
             
-            <motion.button
+            <motion.a
+              href="#contact"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
-              className="border-2 border-gray-400 text-gray-300 px-8 py-4 rounded-lg font-semibold text-lg hover:border-gray-300 hover:text-white transition-all"
+              onClick={(e) => {
+                e.preventDefault();
+                document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+              }}
+              className="border-2 border-gray-400 text-gray-300 px-8 py-4 rounded-lg font-semibold text-lg hover:border-gray-300 hover:text-white transition-all text-center"
             >
               Let's Collaborate
-            </motion.button>
+            </motion.a>
           </motion.div>
         </motion.div>
       </div>
 
-      <motion.button
-        onClick={scrollToNext}
+      <motion.a
+        href="#design"
+        onClick={(e) => {
+          e.preventDefault();
+          scrollToNext();
+        }}
         className="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-gray-400 hover:text-yellow-400 transition-colors"
         animate={{ y: [0, 10, 0] }}
         transition={{ duration: 2, repeat: Infinity }}
         aria-label="Scroll to next section"
       >
         <ChevronDown size={32} />
-      </motion.button>
+      </motion.a>
     </section>
   );
 };
